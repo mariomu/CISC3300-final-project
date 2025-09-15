@@ -1,4 +1,22 @@
 <?php
+/**
+ * Router Class
+ * 
+ * This class handles URL routing for the MVC application. It parses incoming
+ * requests and routes them to appropriate controller methods based on the URL
+ * pattern and HTTP method.
+ * 
+ * Features:
+ * - URL parsing and route matching
+ * - RESTful API routing
+ * - Controller instantiation and method calling
+ * - 404 error handling
+ * - Support for both web pages and API endpoints
+ * 
+ * @author Maia Munich
+ * @version 1.0
+ * @since 2025
+ *
 
 namespace app\core;
 
@@ -8,19 +26,46 @@ use app\controllers\ContactController;
 use app\controllers\ArtworkController;
 
 class Router {
+    /**
+     * Array containing the parsed URI segments
+     * @var array
+     */
     public $uriArray;
 
+    /**
+     * Router constructor
+     * 
+     * Initializes the router by parsing the current request URI
+     * and handling the appropriate route.
+     */
     function __construct() {
         $this->uriArray = $this->routeSplit();
         $this->handleRoutes();
     }
 
+    /**
+     * Parse the request URI into segments
+     * 
+     * Splits the request URI into an array of segments, removing
+     * query parameters for clean routing.
+     * 
+     * @return array Array of URI segments
+     */
     protected function routeSplit() {
+        // Remove query parameters from the URI
         $removeQueryParams = strtok($_SERVER["REQUEST_URI"], '?');
+        // Split the URI into segments
         return explode("/", $removeQueryParams);
     }
 
+    /**
+     * Main route handling method
+     * 
+     * Analyzes the request and routes it to the appropriate controller
+     * and method based on the URL pattern and HTTP method.
+     */
     protected function handleRoutes() {
+        // Extract request information
         $method = $_SERVER['REQUEST_METHOD'];
         $path = $this->uriArray[1] ?? '';
         $id = $this->uriArray[2] ?? null;
@@ -28,20 +73,20 @@ class Router {
         $apiPath = $this->uriArray[2] ?? '';
         $apiId = $this->uriArray[3] ?? null;
 
-        // Handle API routes
+        // Handle API routes separately from web routes
         if ($api) {
             $this->handleApiRoutes($apiPath, $apiId, $method);
             return;
         }
 
-        // Handle main routes
+        // Handle main application routes
         if ($path === '' && $method === 'GET') {
             $mainController = new MainController();
             $mainController->homepage();
             return;
         }
 
-        // Handle artwork routes
+        // Handle artwork-related routes
         if ($path === 'artworks') {
             $artworkController = new ArtworkController();
             
@@ -71,14 +116,14 @@ class Router {
             return;
         }
 
-        // Handle user routes
+        // Handle user management routes
         if ($path === 'users' && $method === 'GET') {
             $userController = new UserController();
             $userController->usersView();
             return;
         }
 
-        // Handle contact routes
+        // Handle contact form routes
         if ($path === 'contact') {
             $contactController = new ContactController();
             if ($method === 'GET') {
@@ -93,6 +138,16 @@ class Router {
         $view->render('errors/404');
     }
 
+    /**
+     * Handle API routes
+     * 
+     * Processes API requests and routes them to appropriate controller methods.
+     * API routes follow RESTful conventions and return JSON responses.
+     * 
+     * @param string $path The API endpoint path
+     * @param string|null $id Optional ID parameter
+     * @param string $method HTTP method (GET, POST, PUT, DELETE)
+     */
     protected function handleApiRoutes($path, $id, $method) {
         switch ($path) {
             case 'artworks':
@@ -125,6 +180,7 @@ class Router {
                 break;
 
             default:
+                // Return 404 for unknown API endpoints
                 http_response_code(404);
                 echo json_encode(['error' => 'Not Found']);
                 break;

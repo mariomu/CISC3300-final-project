@@ -1,4 +1,30 @@
-/* Reset and base styles */
+/**
+ * Base CSS Stylesheet
+ * 
+ * This stylesheet contains the foundational styling for the art portfolio application.
+ * It includes CSS reset, base typography, layout structure, and core component styles
+ * that provide a consistent foundation for the entire application.
+ * 
+ * Key Features:
+ * - CSS reset for cross-browser compatibility
+ * - Base typography and color scheme
+ * - Navigation and layout structure
+ * - Filter and gallery components
+ * - Responsive design principles
+ * 
+ *
+ * @author Maia Munich
+ * @version 1.0
+ * @since 2025
+ */
+
+/* =====================================================
+   CSS RESET AND BASE STYLES
+   =====================================================
+   Reset default browser styles and establish consistent
+   base styling across all browsers and devices.
+*/
+
 * {
     margin: 0;
     padding: 0;
@@ -8,13 +34,19 @@
 body {
     font-family: 'Arial', sans-serif;
     line-height: 1.6;
-    color: #8B4513;
-    background-color: #FAF0E6;
+    color: #8B4513; /* Dark brown text */
+    background-color: #FAF0E6; /* Light Linen background */
 }
 
-/* Header styles */
+/* =====================================================
+   HEADER AND NAVIGATION STYLES
+   =====================================================
+   Styling for the main header and navigation elements
+   that provide site-wide navigation functionality.
+*/
+
 header {
-    background-color: #D2691E;
+    background-color: #D2691E; /* Burnt Orange header */
     padding: 1rem 0;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
@@ -27,7 +59,7 @@ nav ul {
 }
 
 nav a {
-    color: #FAF0E6;
+    color: #FAF0E6; /* Light Linen text */
     text-decoration: none;
     font-weight: bold;
     padding: 0.5rem 1rem;
@@ -36,10 +68,16 @@ nav a {
 }
 
 nav a:hover {
-    background-color: #8B4513;
+    background-color: #8B4513; /* Dark brown hover background */
 }
 
-/* Main content */
+/* =====================================================
+   MAIN CONTENT LAYOUT
+   =====================================================
+   Main content area styling with proper spacing
+   and responsive container sizing.
+*/
+
 main {
     max-width: 1200px;
     margin: 2rem auto;
@@ -49,10 +87,16 @@ main {
 h1 {
     text-align: center;
     margin-bottom: 2rem;
-    color: #D2691E;
+    color: #D2691E; /* Burnt Orange headings */
 }
 
-/* Filters */
+/* =====================================================
+   FILTER COMPONENT STYLES
+   =====================================================
+   Styling for filter forms and controls that allow
+   users to sort and filter artwork content.
+*/
+
 .filters {
     display: flex;
     gap: 2rem;
@@ -70,22 +114,28 @@ h1 {
 .filters select, .filters button {
     padding: 0.5rem;
     border-radius: 4px;
-    border: 1px solid #DAA520;
+    border: 1px solid #DAA520; /* Golden Mustard border */
 }
 
 .filters button {
-    background-color: #008B8B;
-    color: #FAF0E6;
+    background-color: #008B8B; /* Bright Teal background */
+    color: #FAF0E6; /* Light Linen text */
     border: none;
     cursor: pointer;
     transition: background-color 0.3s;
 }
 
 .filters button:hover {
-    background-color: #DAA520;
+    background-color: #DAA520; /* Golden Mustard hover */
 }
 
-/* Gallery grid */
+/* =====================================================
+   GALLERY GRID LAYOUT
+   =====================================================
+   Responsive grid system for displaying artwork
+   in an organized and visually appealing layout.
+*/
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -93,8 +143,15 @@ h1 {
     padding: 1rem;
 }
 
+/* =====================================================
+   ARTWORK CARD COMPONENT STYLES
+   =====================================================
+   Individual artwork card styling with hover effects
+   and proper content organization.
+*/
+
 .artwork-card {
-    background: #FAF0E6;
+    background: #FAF0E6; /* Light Linen background */
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -102,13 +159,13 @@ h1 {
 }
 
 .artwork-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-5px); /* Lift effect on hover */
 }
 
 .artwork-card img {
     width: 100%;
     height: 200px;
-    object-fit: cover;
+    object-fit: cover; /* Maintain aspect ratio */
 }
 
 .artwork-info {
@@ -118,51 +175,70 @@ h1 {
 .artwork-info h2 {
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
-    color: #D2691E;
+    color: #D2691E; /* Burnt Orange titles */
 }
 
 .artwork-info p {
     margin-bottom: 0.5rem;
-    color: #8B4513;
+    color: #8B4513; /* Dark brown text */
 }
+
+/* =====================================================
+   ACTION BUTTON STYLES
+   =====================================================
+   Styling for interactive buttons and links
+   throughout the application.
+*/
 
 .view-details {
     display: inline-block;
     margin-top: 1rem;
     padding: 0.5rem 1rem;
-    background-color: #008B8B;
-    color: #FAF0E6;
+    background-color: #008B8B; /* Bright Teal background */
+    color: #FAF0E6; /* Light Linen text */
     text-decoration: none;
     border-radius: 4px;
     transition: background-color 0.3s;
 }
 
 .view-details:hover {
-    background-color: #DAA520;
+    background-color: #DAA520; /* Golden Mustard hover */
 }
 
-/* Footer */
+/* =====================================================
+   FOOTER STYLES
+   =====================================================
+   Footer styling that provides visual closure
+   and maintains brand consistency.
+*/
+
 footer {
     text-align: center;
     padding: 2rem;
-    background-color: #D2691E;
-    color: #FAF0E6;
+    background-color: #D2691E; /* Burnt Orange background */
+    color: #FAF0E6; /* Light Linen text */
     margin-top: 2rem;
 }
 
-/* Responsive design */
+/* =====================================================
+   RESPONSIVE DESIGN
+   =====================================================
+   Media queries to ensure the application works
+   well across different screen sizes and devices.
+*/
+
 @media (max-width: 768px) {
     .gallery-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Smaller cards on mobile */
     }
 
     .filters {
-        flex-direction: column;
+        flex-direction: column; /* Stack filters vertically */
         align-items: center;
     }
 
     nav ul {
-        flex-direction: column;
+        flex-direction: column; /* Stack navigation vertically */
         align-items: center;
         gap: 1rem;
     }

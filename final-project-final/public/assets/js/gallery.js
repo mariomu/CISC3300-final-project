@@ -1,16 +1,52 @@
+/**
+ * Gallery JavaScript File
+ * 
+ * This file contains the advanced JavaScript functionality for the artwork gallery.
+ * It handles dynamic content loading, filtering, image processing, and AJAX interactions
+ * with the backend API for a seamless user experience.
+ * 
+ * Features:
+ * - Dynamic gallery initialization and content loading
+ * - Class-based artwork filtering with real-time updates
+ * - Google Drive image URL processing and optimization
+ * - Error handling for failed image loads
+ * - AJAX API integration for data fetching
+ * - Responsive UI updates and loading states
+ * 
+ * @author Maia Munich
+ * @version 1.0
+ * @since 2025
+ */
+
+// Wait for the DOM to be fully loaded before executing JavaScript
 document.addEventListener('DOMContentLoaded', function() {
-    // Handle class filter buttons
+    /**
+     * Gallery State Variables
+     * 
+     * These variables maintain the current state of the gallery and
+     * provide references to key DOM elements.
+     */
     const classButtons = document.querySelectorAll('.class-buttons .btn');
     const artworksContainer = document.getElementById('artworks-container');
     
-    // Define the showImageError function in the global scope
+    /**
+     * Global Image Error Handler
+     * 
+     * This function is made globally available to handle image loading errors.
+     * It provides detailed error information and creates user-friendly error displays.
+     * 
+     * @param {HTMLImageElement} imgElement - The image element that failed to load
+     * @param {string} title - The title of the artwork for context
+     */
     window.showImageError = function(imgElement, title) {
+        // Log detailed error information for debugging
         console.group(`Image Error Details for "${title}"`);
         console.log('Image element:', imgElement);
         console.log('Source URL:', imgElement.src);
         console.log('Parent container:', imgElement.parentNode);
         console.groupEnd();
 
+        // Create a styled error container
         const errorContainer = document.createElement('div');
         errorContainer.className = 'image-error-container';
         errorContainer.style.cssText = `
@@ -23,45 +59,62 @@ document.addEventListener('DOMContentLoaded', function() {
             margin: 10px 0;
         `;
         
+        // Add error message with artwork context
         errorContainer.innerHTML = `
             <p><strong>Error loading image for "${title}"</strong></p>
             <p>Please check the image URL or try again later.</p>
             <small style="font-family: monospace; word-break: break-all;">URL: ${imgElement.src}</small>
         `;
         
+        // Replace the failed image with the error message
         imgElement.parentNode.replaceChild(errorContainer, imgElement);
     };
 
+    /**
+     * Class Filter Button Event Handlers
+     * 
+     * Sets up event listeners for class filter buttons to enable
+     * real-time filtering of artworks by academic class or course.
+     */
     classButtons.forEach(button => {
         button.addEventListener('click', function(e) {
             e.preventDefault();
             const className = this.getAttribute('data-class');
             console.log('Filtering by class:', className);
             
-            // Show loading state
+            // Show loading state while filtering
             artworksContainer.innerHTML = '<div class="text-center"><div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div></div>';
             
-            // Filter artworks
+            // Apply the filter
             filterArtworks('class', className);
             
-            // Update active state of buttons
+            // Update button active states
             classButtons.forEach(btn => btn.classList.remove('active'));
             this.classList.add('active');
         });
     });
 
-    // Filter artworks function
+    /**
+     * Artwork Filtering Function
+     * 
+     * Filters displayed artworks based on the specified criteria.
+     * Supports filtering by class and other attributes with real-time updates.
+     * 
+     * @param {string} type - The type of filter to apply (e.g., 'class')
+     * @param {string} value - The value to filter by
+     */
     function filterArtworks(type, value) {
         const artworkCards = document.querySelectorAll('.artwork-card');
         let visibleCount = 0;
 
         console.log('Filtering with value:', value);
 
+        // Process each artwork card
         artworkCards.forEach(card => {
             const cardValue = card.getAttribute(`data-${type}`);
             console.log('Card value:', cardValue);
             
-            // Handle empty class names and "All" case
+            // Determine if this card should be visible
             if (value === 'All' || (cardValue && cardValue === value)) {
                 card.style.display = 'block';
                 visibleCount++;
@@ -72,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         console.log('Visible count:', visibleCount);
 
-        // Show message if no artworks match the filter
+        // Handle empty results
         const noResultsMessage = document.getElementById('no-results-message');
         if (visibleCount === 0) {
             if (!noResultsMessage) {
@@ -87,7 +140,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Handle Etsy links
+    /**
+     * Etsy Integration
+     * 
+     * Handles external links to Etsy listings, ensuring they open in new tabs
+     * to maintain the user's place in the portfolio gallery.
+     */
     const etsyLinks = document.querySelectorAll('.etsy-link');
     etsyLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -97,7 +155,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Add smooth scrolling for anchor links
+    /**
+     * Smooth Scrolling for Anchor Links
+     * 
+     * Provides smooth scrolling behavior for internal navigation links
+     * that use anchor tags (e.g., #section).
+     */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
@@ -110,12 +173,17 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Initialize the gallery
+    /**
+     * Gallery Initialization Function
+     * 
+     * Initializes the gallery by fetching artwork data from the API
+     * and rendering the gallery interface with class filters and artwork cards.
+     */
     function initializeGallery() {
-        // Show loading state
+        // Show loading state while fetching data
         artworksContainer.innerHTML = '<div class="text-center"><div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div></div>';
 
-        // Fetch artworks and classes
+        // Fetch artworks and classes from the API
         $.ajax({
             url: '/api/artworks',
             type: 'GET',
@@ -141,19 +209,30 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    /**
+     * Gallery Rendering Function
+     * 
+     * Renders the complete gallery interface including class filter buttons
+     * and artwork cards. Handles Google Drive image URL processing and
+     * creates interactive elements for each artwork.
+     * 
+     * @param {Object} data - The gallery data containing artworks and classes
+     */
     function renderGallery(data) {
         console.log('Rendering gallery with data:', data);
         const { artworks, classes } = data;
         
-        // Render class buttons
+        // Render class filter buttons
         const classButtonsContainer = document.getElementById('class-buttons-container');
         if (!classButtonsContainer) {
             console.error('Class buttons container not found');
             return;
         }
         
+        // Create "All" button for showing all artworks
         classButtonsContainer.innerHTML = '<a href="#" class="btn btn-outline-secondary me-2 mb-2 active" data-class="All">All</a>';
         
+        // Create buttons for each class
         if (Array.isArray(classes)) {
             classes.forEach(className => {
                 if (className) {
@@ -169,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
             console.error('Classes is not an array:', classes);
         }
 
-        // Render artworks
+        // Validate and render artworks
         if (!Array.isArray(artworks)) {
             console.error('Artworks is not an array:', artworks);
             showError('Invalid artwork data received');
@@ -182,12 +261,13 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
+        // Process and render each artwork
         artworks.forEach(artwork => {
             const artworkCard = document.createElement('div');
             artworkCard.className = 'artwork-card';
             artworkCard.setAttribute('data-class', artwork.class_name || '');
 
-            // Format image URL for Google Drive
+            // Process Google Drive image URLs for better performance
             let imageUrl = artwork.image_url;
             console.log(`Processing image for artwork "${artwork.title}":`, {
                 originalUrl: imageUrl,
@@ -195,20 +275,18 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             if (imageUrl.includes('drive.google.com')) {
-                // Extract the file ID from various Google Drive URL formats
+                // Extract file ID from various Google Drive URL formats
                 let fileId = null;
                 
-                // Format 1: /file/d/[ID]/view
+                // Support multiple Google Drive URL formats
                 const format1 = imageUrl.match(/\/file\/d\/([^/]+)/);
-                // Format 2: /d/[ID]/view
                 const format2 = imageUrl.match(/\/d\/([^/]+)/);
-                // Format 3: id=[ID]
                 const format3 = imageUrl.match(/id=([^&]+)/);
                 
                 fileId = format1?.[1] || format2?.[1] || format3?.[1];
                 
                 if (fileId) {
-                    // Use the thumbnail API which is more reliable and doesn't get rate limited
+                    // Use Google Drive thumbnail API for better performance
                     imageUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
                     console.log('Transformed Google Drive URL:', {
                         from: artwork.image_url,
@@ -261,6 +339,14 @@ document.addEventListener('DOMContentLoaded', function() {
         attachEventListeners();
     }
 
+    /**
+     * Error Display Function
+     * 
+     * Displays error messages to the user with retry functionality.
+     * Used when API calls fail or data cannot be loaded.
+     * 
+     * @param {string} message - The error message to display
+     */
     function showError(message) {
         artworksContainer.innerHTML = `
             <div class="alert alert-danger">
@@ -270,6 +356,13 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
     }
 
+    /**
+     * Event Listener Attachment Function
+     * 
+     * Reattaches event listeners to dynamically created elements.
+     * This is necessary because dynamically created elements don't
+     * automatically inherit event listeners from their parent elements.
+     */
     function attachEventListeners() {
         // Reattach class filter button listeners
         document.querySelectorAll('.class-buttons .btn').forEach(button => {
@@ -293,6 +386,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Initialize the gallery when the page loads
+    /**
+     * Initialize the gallery when the page loads
+     * 
+     * This is the main entry point that starts the gallery initialization
+     * process when the DOM is ready.
+     */
     initializeGallery();
 }); 

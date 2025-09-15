@@ -1,25 +1,59 @@
-/* Custom styles for the homepage */
+/**
+ * Main CSS Stylesheet
+ * 
+ * This stylesheet contains the primary styling for the art portfolio application.
+ * It defines the color scheme, layout, and visual design elements that create
+ * a cohesive and professional appearance throughout the site.
+ * 
+ * Color Palette:
+ * - Creamy Peach (#FFDAB9): Hero section background
+ * - Burnt Orange (#D2691E): Primary headings and branding
+ * - Light Linen (#FAF0E6): Content backgrounds and navbar
+ * - Dark Brown (#8B4513): Text and secondary elements
+ * - Golden Mustard (#DAA520): Accents and borders
+ * - Bright Teal (#008B8B): Buttons and interactive elements
+ * 
+ 
+ * @author Maia Munich
+ * @version 1.0
+ * @since 2025
+ */
+
+/* =====================================================
+   HERO SECTION STYLES
+   =====================================================
+   The hero section serves as the main focal point of the homepage,
+   featuring the artist's introduction and primary call-to-action.
+*/
+
 .hero-section {
     padding: 4rem 0;
-    background-color: #FFDAB9; /* Changed to Creamy Peach */
+    background-color: #FFDAB9; /* Creamy Peach background */
     border-radius: 10px;
     margin-bottom: 3rem;
 }
 
 .hero-section h1 {
     font-size: 3rem;
-    color: #D2691E; /* Changed to Burnt Orange */
+    color: #D2691E; /* Burnt Orange for impact */
     margin-bottom: 1rem;
 }
 
 .hero-section .lead {
     font-size: 1.5rem;
-    color: #8B4513; /* Darker shade of Burnt Orange for contrast */
+    color: #8B4513; /* Darker shade for better readability */
 }
+
+/* =====================================================
+   CONTENT SECTION STYLES
+   =====================================================
+   Styles for the main content sections including about,
+   medium, and artist statement sections.
+*/
 
 .about-section, .medium-section, .statement-section {
     padding: 2rem;
-    background-color: #FAF0E6; /* Light Linen */
+    background-color: #FAF0E6; /* Light Linen background */
     border-radius: 10px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     margin-bottom: 2rem;
@@ -33,57 +67,81 @@
 }
 
 .about-section h2, .medium-section h2, .statement-section h2 {
-    color: #D2691E; /* Burnt Orange */
+    color: #D2691E; /* Burnt Orange headings */
     margin-bottom: 1.5rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid #DAA520; /* Golden Mustard */
+    border-bottom: 2px solid #DAA520; /* Golden Mustard accent */
 }
 
 .about-section p, .medium-section p, .statement-section p {
     font-size: 1.1rem;
     line-height: 1.8;
-    color: #8B4513; /* Darker shade for better readability */
+    color: #8B4513; /* Dark brown for readability */
 }
 
-/* Navbar customization */
+/* =====================================================
+   NAVIGATION STYLES
+   =====================================================
+   Custom styling for the navigation bar to maintain
+   brand consistency and improve user experience.
+*/
+
 .navbar {
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    background-color: #FAF0E6; /* Light Linen */
+    background-color: #FAF0E6; /* Light Linen background */
 }
 
 .navbar-brand {
     font-weight: bold;
-    color: #D2691E !important; /* Burnt Orange */
+    color: #D2691E !important; /* Burnt Orange branding */
 }
 
 .nav-link {
-    color: #8B4513 !important; /* Darker shade for contrast */
+    color: #8B4513 !important; /* Dark brown for contrast */
     font-weight: 500;
 }
 
 .nav-link:hover {
-    color: #008B8B !important; /* Bright Teal */
+    color: #008B8B !important; /* Bright Teal on hover */
 }
 
-/* Footer customization */
+/* =====================================================
+   FOOTER STYLES
+   =====================================================
+   Footer styling that complements the overall design
+   and provides proper visual closure to the page.
+*/
+
 footer {
-    background-color: #D2691E !important; /* Burnt Orange */
-    color: #FAF0E6; /* Light Linen */
+    background-color: #D2691E !important; /* Burnt Orange background */
+    color: #FAF0E6; /* Light Linen text */
 }
 
-/* Button styles */
+/* =====================================================
+   BUTTON STYLES
+   =====================================================
+   Custom button styling that follows the brand color
+   scheme and provides clear visual feedback.
+*/
+
 .btn-primary {
-    background-color: #008B8B; /* Bright Teal */
+    background-color: #008B8B; /* Bright Teal primary */
     border-color: #008B8B;
-    color: #FAF0E6; /* Light Linen */
+    color: #FAF0E6; /* Light Linen text */
 }
 
 .btn-primary:hover {
-    background-color: #DAA520; /* Golden Mustard */
+    background-color: #DAA520; /* Golden Mustard on hover */
     border-color: #DAA520;
 }
 
-/* Responsive adjustments */
+/* =====================================================
+   RESPONSIVE DESIGN
+   =====================================================
+   Media queries to ensure the design works well across
+   different screen sizes and devices.
+*/
+
 @media (max-width: 768px) {
     .hero-section {
         padding: 2rem 0;
