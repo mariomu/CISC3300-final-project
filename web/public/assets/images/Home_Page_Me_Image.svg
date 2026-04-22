@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+  <rect width="520" height="520" rx="16" fill="#f9e3b2"/>
+  <circle cx="260" cy="200" r="72" fill="#f4bb3a"/>
+  <ellipse cx="260" cy="360" rx="140" ry="160" fill="#5cc9e0"/>
+  <text x="260" y="490" text-anchor="middle" fill="#d6572b" font-family="Arial, sans-serif" font-size="18">
+    Add your photo as Home_Page_Me_Image.png
+  </text>
+</svg>
