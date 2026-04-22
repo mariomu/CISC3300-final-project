@@ -1,0 +1,190 @@
+/**
+ * Gallery CSS Stylesheet
+ * 
+ * This stylesheet contains specialized styling for the artwork gallery pages.
+ * It focuses on creating an optimal viewing experience for artwork display,
+ * filtering functionality, and responsive grid layouts.
+ * 
+ * Key Features:
+ * - Responsive grid layout for artwork cards
+ * - Interactive filtering interface
+ * - Hover effects and transitions
+ * - Mobile-optimized design
+ * - Consistent color scheme integration
+ * 
+ * @author Maia Munich
+ * @version 1.0
+ * @since 2025
+ */
+
+/* =====================================================
+   FILTER NAVIGATION STYLES
+   =====================================================
+   Styles for the year and class navigation sections that
+   allow users to filter artworks by different criteria.
+*/
+
+.year-navigation, .class-navigation {
+    background-color: #FAF0E6; /* Light Linen background */
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.year-navigation h2, .class-navigation h2 {
+    color: #D2691E; /* Burnt Orange headings */
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.year-buttons, .class-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* =====================================================
+   ARTWORK GRID LAYOUT
+   =====================================================
+   Responsive grid system for displaying artwork cards
+   in an organized and visually appealing manner.
+*/
+
+.artworks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+/* =====================================================
+   ARTWORK CARD STYLES
+   =====================================================
+   Individual artwork card styling with hover effects
+   and proper spacing for optimal visual presentation.
+*/
+
+.artwork-card {
+    background: #FAF0E6; /* Light Linen background */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.artwork-card:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Enhanced shadow */
+}
+
+/* =====================================================
+   ARTWORK IMAGE STYLES
+   =====================================================
+   Image container and styling to ensure consistent
+   aspect ratios and smooth visual transitions.
+*/
+
+.artwork-image {
+    position: relative;
+    padding-top: 75%; /* 4:3 Aspect Ratio for consistency */
+    overflow: hidden;
+}
+
+.artwork-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Maintain aspect ratio while filling container */
+    transition: transform 0.3s;
+}
+
+.artwork-card:hover .artwork-image img {
+    transform: scale(1.05); /* Subtle zoom effect on hover */
+}
+
+/* =====================================================
+   ARTWORK INFORMATION STYLES
+   =====================================================
+   Styling for artwork metadata including title,
+   description, and action buttons.
+*/
+
+.artwork-info {
+    padding: 1.5rem;
+}
+
+.artwork-info h3 {
+    color: #D2691E; /* Burnt Orange titles */
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.artwork-info p {
+    color: #8B4513; /* Dark brown text */
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.artwork-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.artwork-actions .btn {
+    flex: 1;
+    text-align: center;
+}
+
+/* =====================================================
+   FILTER TAG STYLES
+   =====================================================
+   Small tags that display filtering criteria
+   on individual artwork cards.
+*/
+
+.year-tag, .class-tag {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+}
+
+.year-tag {
+    background-color: #FFDAB9; /* Creamy Peach background */
+    color: #D2691E; /* Burnt Orange text */
+}
+
+.class-tag {
+    background-color: #FAF0E6; /* Light Linen background */
+    color: #8B4513; /* Dark brown text */
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   =====================================================
+   Media queries to ensure the gallery works well
+   on mobile devices and smaller screens.
+*/
+
+@media (max-width: 768px) {
+    .artworks-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+
+    .year-buttons, .class-buttons {
+        justify-content: center; /* Center filter buttons */
+    }
+
+    .artwork-actions {
+        flex-direction: column; /* Stack action buttons vertically */
+    }
+
+    .artwork-actions .btn {
+        width: 100%; /* Full width buttons on mobile */
+    }
+} 
